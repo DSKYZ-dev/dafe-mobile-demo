@@ -104,6 +104,10 @@
         } catch (e) { /* last resort: nothing else to do */ }
       }
       window.addEventListener('error', function (ev) {
+        // A failed image is not a startup failure. Every opener plate has a
+        // vector fallback, so a missing PNG must fall back to the drawing —
+        // not paint this overlay over the launch film.
+        if (ev.target && ev.target !== window && ev.target.tagName === 'IMG') return;
         paint('Startup error', (ev.message || 'Unknown error') + '\n' + (ev.filename || '') + ':' + (ev.lineno || '') + '\n\n' + (ev.error && ev.error.stack ? ev.error.stack : ''));
       }, true);
       window.addEventListener('unhandledrejection', function (ev) {
@@ -112,8 +116,8 @@
       });
     })();
   </script>
-  <script type="module" crossorigin src="./assets/main-FSlqhy6L.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-bmU92YS6.css">
+  <script type="module" crossorigin src="./assets/main-vP56Nxpk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-CJ9TXLMH.css">
 </head>
 <body>
   <div id="app"></div>
